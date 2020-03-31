@@ -1,34 +1,34 @@
 This project enables simple plug and play caching with various implementations and enables you to add your own implemenations.
 
-# Topics
-## Overview
-### [Getting Started](Getting-Started)
+## PubComp.Caching NuGet Packages
 
-[Cache Manager](Cache-Manager)
+### .NET Standard (v2.0)
+Package Name | Main Features
+-|-
+[PubComp.Caching.Core] | Shared Interfaces, CacheManager, LayeredCache, LayeredScoped, ...
+[PubComp.Caching.AopCaching] | AOP Wrappers
+[PubComp.Caching.SystemRuntime] | InMemoryCache, ...
+[PubComp.Caching.RedisCaching] | RedisCache, ...
+[PubComp.Caching.MongoDbCaching] | MongoDbCache, ...
 
-[ICache](ICache)
+### ASP.NET (v4.6.1)
+Package Name | Main Features
+-|-
+[PubComp.Caching.WebApiExtended] | CacheController, ...
+[PubComp.Caching.WebApiExtended.Swashbuckle] | Swagger Support
 
-[Cache Types](Cache-Types)
+### .NETCore (v2.1)
+Package Name | Main Features
+-|-
+[PubComp.Caching.WebApiExtended.NETCore] | CacheController, ...
+[PubComp.Caching.WebApiExtended.NETCore.Swashbuckle] | Swagger Support
 
-[Cache Controller](Cache-Controller)
-
-[Swagger Support](Swagger-Support)
-
-## Cache Types
- 
- [PubComp.Caching.Core](PubComp.Caching.Core)
-
- Local
- - [PubComp.Caching.SystemRuntime](PubComp.Caching.SystemRuntime)
-
- Distributed
- - [PubComp.Caching.RedisCaching](PubComp.Caching.RedisCaching)	
- - [MongoDbCaching](PubComp.Caching.MongoDbCaching)	
-
-## Distributed Cache
- [Sync Provider](Sync-Provider)	
-
- [General Invalidation Channel](General-Invalidation-Channel)	
-
- [Scoped Cache](Scoped-Cache)
-
+[PubComp.Caching.Core]: https://www.nuget.org/packages/PubComp.Caching.Core
+[PubComp.Caching.AopCaching]: https://www.nuget.org/packages/PubComp.Caching.AopCaching
+[PubComp.Caching.SystemRuntime]: https://www.nuget.org/packages/PubComp.Caching.SystemRuntime
+[PubComp.Caching.RedisCaching]: https://www.nuget.org/packages/PubComp.Caching.RedisCaching
+[PubComp.Caching.MongoDbCaching]: https://www.nuget.org/packages/PubComp.Caching.MongoDbCaching
+[PubComp.Caching.WebApiExtended]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended
+[PubComp.Caching.WebApiExtended.Swashbuckle]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended.Swashbuckle
+[PubComp.Caching.WebApiExtended.NETCore]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended.NETCore
+[PubComp.Caching.WebApiExtended.NETCore.Swashbuckle]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended.NETCore.Swashbuckle
