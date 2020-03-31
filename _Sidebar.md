@@ -1,4 +1,4 @@
-### Overview
+## Overview
 ### [Getting Started](Getting-Started)
 
 [Cache Manager](Cache-Manager)
@@ -11,7 +11,7 @@
 
 TBD...
 
-# Cache Types
+## Cache Types
  
  [PubComp.Caching.Core](PubComp.Caching.Core)
 
@@ -22,7 +22,7 @@ TBD...
  - [PubComp.Caching.RedisCaching](PubComp.Caching.RedisCaching)	
  - [MongoDbCaching](PubComp.Caching.MongoDbCaching)	
 
-# Distributed Cache
+## Distributed Cache
  [Sync Provider](Sync-Provider)	
 
  [General Invalidation Channel](General-Invalidation-Channel)	
