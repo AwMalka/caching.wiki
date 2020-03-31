@@ -3,13 +3,13 @@
 
 [Cache Manager](Cache-Manager)
 
+[ICache](ICache)
+
 [Cache Types](Cache-Types)
 
 [Cache Controller](Cache-Controller)
 
 [Swagger Support](Swagger-Support)
-
-TBD...
 
 ## Cache Types
  
