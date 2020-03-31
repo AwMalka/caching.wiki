@@ -18,11 +18,11 @@
  [PubComp.Caching.Core](PubComp.Caching.Core)
 
  Local
- - [PubComp.Caching.SystemRuntime](PubComp.Caching.SystemRuntime)
+ - [PubComp.Caching.SystemRuntime](SystemRuntime)
 
  Distributed
- - [PubComp.Caching.RedisCaching](PubComp.Caching.RedisCaching)	
- - [MongoDbCaching](PubComp.Caching.MongoDbCaching)	
+ - [PubComp.Caching.RedisCaching](RedisCaching)	
+ - [PubComp.Caching.MongoDbCaching](MongoDbCaching)	
 
 ## Distributed Cache
  [Sync Provider](Sync-Provider)	
