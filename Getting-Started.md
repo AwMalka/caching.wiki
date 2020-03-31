@@ -122,7 +122,7 @@ cache1.ClearAll(); // Only cache1 is cleared
 
 ### .NET Standard (v2.0)
 Package Name | Main Features
--|-|-
+-|-
 [PubComp.Caching.Core] | Shared Interfaces, CacheManager, LayeredCache, LayeredScoped, ...
 [PubComp.Caching.AopCaching] | AOP Wrappers
 [PubComp.Caching.SystemRuntime] | InMemoryCache, ...
@@ -131,12 +131,12 @@ Package Name | Main Features
 
 ### ASP.NET (v4.6.1)
 Package Name | Main Features
--|-|-
+-|-
 [PubComp.Caching.WebApiExtended] | CacheController, ...
 [PubComp.Caching.WebApiExtended.Swashbuckle] | Swagger Support
 
 ### .NETCore (v2.1)
 Package Name | Main Features
--|-|-
+-|-
 [PubComp.Caching.WebApiExtended.NETCore] | CacheController, ...
 [PubComp.Caching.WebApiExtended.NETCore.Swashbuckle] | Swagger Support
