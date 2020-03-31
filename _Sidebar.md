@@ -11,12 +11,14 @@
 
 ## Cache Types
  
-- [Caching.Core](Caching.Core)
+- Core
+  - [Layered](Caching.Core#Layered)
+  - [NoCache](Caching.Core#NoCache)
 - Local
-  - [SystemRuntime](PubComp.Caching.SystemRuntime)
+  - [InMemory](PubComp.Caching.SystemRuntime)
 - Distributed
-  - [RedisCaching](PubComp.Caching.RedisCaching)	
-  - [MongoDbCaching](PubComp.Caching.MongoDbCaching)	
+  - [Redis](PubComp.Caching.RedisCaching)	
+  - [MongoDB](PubComp.Caching.MongoDbCaching)	
 
 ## Distributed Cache
 - [Sync Provider](Sync-Provider)	
