@@ -94,7 +94,7 @@ MyData AMethodThatNeedsCaching(string parameter1, int parameter2)
     // Some long running operation
 }
 ~~~
-calling the above method (e.g. with parameter values "one", 2) will be equivalent to calling a non aspect declared methid with:
+calling the above method (e.g. with parameter values "one", 2) will be equivalent to calling a non aspect declared method with:
 ~~~csharp
 var key = "{\"ClassName\":\"MyNameSpace.MyClassName\",\"MethodName\":\"MyMethod\",\"ParameterTypeNames\":[\"System.String\",\"System.Int32\"],\"ParmaterValues\":[\"one\",2]}\";\"System.Int32\"],\"ParmaterValues\":[\"one\",2]}";
 MyData result = myCache.Get(key, () => MyMethod("one", 2));
