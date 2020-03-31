@@ -15,14 +15,14 @@
 
 ## Cache Types
  
- [PubComp.Caching.Core](PubComp.Caching.Core)
+ [Caching.Core](Caching.Core)
 
  Local
- - [PubComp.Caching.SystemRuntime](SystemRuntime)
+ - [Caching.SystemRuntime](PubComp.Caching.SystemRuntime)
 
  Distributed
- - [PubComp.Caching.RedisCaching](RedisCaching)	
- - [PubComp.Caching.MongoDbCaching](MongoDbCaching)	
+ - [Caching.RedisCaching](PubComp.Caching.RedisCaching)	
+ - [Caching.MongoDbCaching](PubComp.Caching.MongoDbCaching)	
 
 ## Distributed Cache
  [Sync Provider](Sync-Provider)	
