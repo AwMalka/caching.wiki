@@ -1,5 +1,5 @@
 ### Overview
-### [Getting Started](Home)
+### [Getting Started](Getting-Started)
 
 [Cache Manager](Cache-Manager)
 
