@@ -8,8 +8,6 @@
 [PubComp.Caching.WebApiExtended.NETCore]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended.NETCore
 [PubComp.Caching.WebApiExtended.NETCore.Swashbuckle]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended.NETCore.Swashbuckle
 
-# The Basics
-
 ## Basic Configuration
 
 A cache can be created programmatically:
