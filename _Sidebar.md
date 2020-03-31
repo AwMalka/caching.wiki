@@ -1,11 +1,13 @@
-# Overview
-### [Getting Started](Getting Started)
+### Overview
+### [Getting Started](Home)
 
-[Cache Types](Cache Types)
+[Cache Manager](Cache-Manager)
 
-[Cache Controller](Cache Controller)
+[Cache Types](Cache-Types)
 
-[Swagger Support](Swagger Support)
+[Cache Controller](Cache-Controller)
+
+[Swagger Support](Swagger-Support)
 
 TBD...
 
@@ -21,9 +23,9 @@ TBD...
  - [MongoDbCaching](PubComp.Caching.MongoDbCaching)	
 
 # Distributed Cache
- [Sync Provider](Sync Provider)	
+ [Sync Provider](Sync-Provider)	
 
- [General Invalidation Channel](General Invalidation Channel)	
+ [General Invalidation Channel](General-Invalidation-Channel)	
 
- [Scoped Cache](Scoped Cache)
+ [Scoped Cache](Scoped-Cache)
 
