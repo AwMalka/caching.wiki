@@ -13,9 +13,9 @@
 - Distributed
   - [Redis](PubComp.Caching.RedisCaching-Cache-Types)	
   - [MongoDB](PubComp.Caching.MongoDbCaching-Cache-Types)	
-- Core
+- Hybrid
   - [Layered](PubComp.Caching.Core-Cache-Types#Layered)
-  - [NoCache](PubComp.Caching.Core-Cache-Types#NoCache)
+- [NoCache](PubComp.Caching.Core-Cache-Types#NoCache)
 
 ## Web Extensions
 - [Cache Controller](Cache-Controller)
