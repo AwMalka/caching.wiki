@@ -8,14 +8,14 @@
 
 ## Cache Types
  
-- Core
-  - [Layered](PubComp.Caching.Core-Cache-Types#Layered)
-  - [NoCache](PubComp.Caching.Core-Cache-Types#NoCache)
 - Local
   - [InMemory](PubComp.Caching.SystemRuntime-Cache-Types)
 - Distributed
   - [Redis](PubComp.Caching.RedisCaching-Cache-Types)	
   - [MongoDB](PubComp.Caching.MongoDbCaching-Cache-Types)	
+- Core
+  - [Layered](PubComp.Caching.Core-Cache-Types#Layered)
+  - [NoCache](PubComp.Caching.Core-Cache-Types#NoCache)
 
 ## Web Extensions
 - [Cache Controller](Cache-Controller)
