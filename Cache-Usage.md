@@ -1,5 +1,9 @@
 All cache types implement `ICache`
 
+NuGet Package Name | Target
+-|-
+[PubComp.Caching.Core](https://www.nuget.org/packages/PubComp.Caching.Core) | .NET Standard (v2.0)
+
 ## `ICache`
 
 ~~~csharp
