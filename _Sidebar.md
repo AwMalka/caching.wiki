@@ -20,8 +20,13 @@
   - [Redis](PubComp.Caching.RedisCaching-Cache-Types)	
   - [MongoDB](PubComp.Caching.MongoDbCaching-Cache-Types)	
 
+## Web Extensions
+- Cache Controller
+- Swagger Support
+
 ## Distributed Cache
 - [Sync Provider](Sync-Provider)	
 - [General Invalidation Channel](General-Invalidation-Channel)	
-- [Scoped Cache](Scoped-Cache)
-
+- Cache Directives
+  - Getting Started
+  - [IScopedCache](Scoped-Cache)
