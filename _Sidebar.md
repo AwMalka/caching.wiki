@@ -5,9 +5,6 @@
 - [Cache Management](Cache-Management)
 - [Cache Usage](Cache-Usage)
 - [AOP Caching](AOP-Caching)
-- [Cache Types](Cache-Types)
-- [Cache Controller](Cache-Controller)
-- [Swagger Support](Swagger-Support)
 
 ## Cache Types
  
@@ -21,8 +18,8 @@
   - [MongoDB](PubComp.Caching.MongoDbCaching-Cache-Types)	
 
 ## Web Extensions
-- Cache Controller
-- Swagger Support
+- [Cache Controller](Cache-Controller)
+- [Swagger Support](Swagger-Support)
 
 ## Distributed Cache
 - [Sync Provider](Sync-Provider)	
