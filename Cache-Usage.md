@@ -1,4 +1,4 @@
-All cache types implement `ICache` while most of them also implement `ICacheV2`
+All cache types implement `ICache`
 
 ## `ICache`
 
@@ -109,27 +109,4 @@ ICache cache = CacheManager.GetCache("myCache");
 // try publish invalidation request for a specific cache entry
 bool result = cache.TryNotifySyncProvider(key: "Customer:1234", CacheItemActionTypes.Updated);
 bool result = await cache.TryNotifySyncProviderAsync(key: "Customer:1234", CacheItemActionTypes.Updated);
-~~~
-## `ICacheV2 : ICache`
-
-Most PubComp.Caching cache types implements ICacheV2 which extend ICache
-~~~csharp
-ICacheV2 cacheV2 = (CacheManager.GetCache("MyModel")) as ICacheV2 
-    ?? throw new ApplicationException($"Cache MyModel does not implement ICacheV2");
-~~~
-
-### IsActive
-~~~csharp
-// Checks cache provider's state (i.e. redis connection state)
-// Can be invoked by ICache.IsUseable extension for simplicity (ICache -> ICacheV2)
-bool isActive = cache.IsActive;
-~~~
-
-### GetDetails
-Based on the cache type, retrieves cache details while excluding restricted properties like connection string.
-
-~~~csharp
-// Dynamic object based on cache type { SyncProvider, ExpirationPolicy, ...}
-// Used by CacheController for verification.
-object cacheDetails = cache.GetDetails();
 ~~~
