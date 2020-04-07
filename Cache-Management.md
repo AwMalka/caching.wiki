@@ -69,8 +69,8 @@ void ApplicationInitialization()
                         });
 
     CacheManager.SetCache("MyApp.*", generalCache);
-    CacheManager.SetCache("MyApp.Model.Customer.*", customersCache);
-    CacheManager.SetCache("MyApp.Model.Order.*",   ordersCache);
+    CacheManager.SetCache(typeof(MyApp.Model.Customer).FullName, customersCache);
+    CacheManager.SetCache("MyApp.Model.Order",   ordersCache);
 }
 
 MyModel Get(string id, string customerTier)
