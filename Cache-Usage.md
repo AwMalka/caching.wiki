@@ -112,7 +112,7 @@ bool result = await cache.TryNotifySyncProviderAsync(key: "Customer:1234", Cache
 ~~~
 ## `ICacheV2 : ICache`
 
-Most PubComp.Caching cache types implements ICacheV2 which extend ICache with:
+Most PubComp.Caching cache types implements ICacheV2 which extend ICache
 ~~~csharp
 ICacheV2 cacheV2 = (CacheManager.GetCache("MyModel")) as ICacheV2 
     ?? throw new ApplicationException($"Cache MyModel does not implement ICacheV2");
