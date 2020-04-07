@@ -29,26 +29,26 @@ Registration with partitioning:
 ~~~csharp
 void ApplicationInitialization()
 {
-    ICache myModelCacheLongTtl = new RedisCache("MyApp:MyModel:v1", new RedisCachePolicy
+    ICache generalCache = new RedisCache("MyApp:MyModel:v1", new RedisCachePolicy
                         {
-                            ConnectionName = "redisConnectionServer1",
+                            ConnectionName = "redisCloudServer",
                             SlidingExpiration = TimeSpan.FromHours(1)
                         });
-    ICache myModelCacheShortTtl = new RedisCache("MyApp:MyModel:v1", new RedisCachePolicy
+    ICache chinaCache = new RedisCache("MyApp:MyModel:v1", new RedisCachePolicy
                         {
-                            ConnectionName = "redisConnectionServer2",
+                            ConnectionName = "redisChinaServer",
                             SlidingExpiration = TimeSpan.FromHours(1)
                         });
 
-    CacheManager.SetCache("MyModel*",   myModelCacheShortTtl);
-    CacheManager.SetCache("MyModel_VIP", myModelCacheLongTtl);
+    CacheManager.SetCache("MyModel_*",     generalCache);
+    CacheManager.SetCache("MyModel_China", chinaCache);
 }
 
-MyModel Get(string id, string customerTier)
+MyModel Get(string id, string country)
 {
     ICache cache = CacheManager.GetCache("MyModel_" + customerTier);
-    // when customerTier == "VIP"   then cache = myModelCacheLongTtl
-    //                              else cache = myModelCacheShortTtl
+    // when customerTier == "china" then cache = chinaCache
+    //                              else cache = generalCache
 }
 ~~~
 - persisted vs non-persisted cache by namespace/model/flow
