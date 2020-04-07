@@ -4,8 +4,7 @@ It's a singleton instance wrapped around CacheManagerInternals.
 ## PubComp.Caching NuGet Packages
 Package Name | Target
 -|-
-[PubComp.Caching.Core] | .NET Standard (v2.0)
-[PubComp.Caching.Core]: https://www.nuget.org/packages/PubComp.Caching.Core
+[PubComp.Caching.Core](https://www.nuget.org/packages/PubComp.Caching.Core) | .NET Standard (v2.0)
 
 ## Cache Configuration API
 
