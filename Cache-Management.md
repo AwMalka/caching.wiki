@@ -1,6 +1,4 @@
-# PubComp.Caching.Core.CacheManager
-
-The main manager class to handle all the named caches, connectionStrings and notifiers.
+`PubComp.Caching.Core.CacheManager` is the main manager class to handle all the named caches, connectionStrings and notifiers.
 It's a singleton instance wrapped around CacheManagerInternals.
 
 ## Cache Configuration API
