@@ -15,7 +15,7 @@ ICache cache = CacheManager.GetCache("MyModel");
 string cacheName = cache.Name;
 ~~~
 
-### Set
+### Set / SetAsync
 ~~~csharp
 ICache cache = CacheManager.GetCache("MyModel");
 
@@ -28,7 +28,7 @@ cache.Set<MyModel>(key: "Customer:1234", value: valueToCache);
 await cache.SetAsync<MyModel>(key: "Customer:1234", value: dataToCache);
 ~~~
 
-### TryGet
+### TryGet / TryGetAsync
 ~~~csharp
 ICache cache = CacheManager.GetCache("MyModel");
 
@@ -39,7 +39,7 @@ bool wasFound = cache.TryGet<MyModel>(key: "Customer:1234", out MyModel cachedVa
 TryGetResult<MyModel> result = await cache.TryGetAsync<MyModel>(key: "Customer:1234");
 ~~~
 
-### Get (GetOrAdd)
+### Get / GetAsync (GetOrAdd)
 ~~~csharp
 ICache cache = CacheManager.GetCache("MyModel");
 
@@ -61,7 +61,7 @@ if (!cache.TryGet<MyModel>("Customer:1234", out cachedValue))
 }
 ~~~
 
-### Clear
+### Clear / ClearAsync
 ~~~csharp
 ICache cache = CacheManager.GetCache("MyModel");
 
@@ -72,7 +72,7 @@ cache.Clear(key: "Customer:1234");
 await cache.ClearAsync(key: "Customer:1234");
 ~~~
 
-### ClearAll
+### ClearAll / ClearAllAsync
 ~~~csharp
 ICache cache = CacheManager.GetCache("MyModel");
 
@@ -84,17 +84,32 @@ await cache.ClearAllAsync();
 ~~~
 
 ## CacheExtensions - ICache Extensions
+### IsUseable
 ~~~csharp
 ICache cache = CacheManager.GetCache("myCache");
 
 // Checks cache provider's state (i.e. redis connection state)
 // Used in AOP to avoid excpetions when provider is down
 bool isUseable = cache.IsUseable();
+~~~
+
+### NotifySyncProvider / NotifySyncProviderAsync
+~~~csharp
+ICache cache = CacheManager.GetCache("myCache");
 
 // publish invalidation request for a specific cache entry
 cache.NotifySyncProvider(key: "Customer:1234", CacheItemActionTypes.Updated);
+await cache.NotifySyncProviderAsync(key: "Customer:1234", CacheItemActionTypes.Updated);
 ~~~
 
+### TryNotifySyncProvider / TryNotifySyncProviderAsync
+~~~csharp
+ICache cache = CacheManager.GetCache("myCache");
+
+// try publish invalidation request for a specific cache entry
+bool result = cache.TryNotifySyncProvider(key: "Customer:1234", CacheItemActionTypes.Updated);
+bool result = await cache.TryNotifySyncProviderAsync(key: "Customer:1234", CacheItemActionTypes.Updated);
+~~~
 ## `ICacheV2 : ICache`
 
 Most PubComp.Caching cache types implements ICacheV2 which extend ICache with:
