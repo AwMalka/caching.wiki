@@ -59,12 +59,12 @@ void ApplicationInitialization()
                                         slidingExpiration: TimeSpan.FromMinutes(2));
     ICache customersCache = new RedisCache("MyApp:Customer:v1", new RedisCachePolicy
                         {
-                            ConnectionName = "redisConnectionServer1",
+                            ConnectionName = "redisServer",
                             SlidingExpiration = TimeSpan.FromHours(1)
                         });
     ICache ordersCache = new RedisCache("MyApp:Order:v1", new RedisCachePolicy
                         {
-                            ConnectionName = "redisConnectionServer2",
+                            ConnectionName = "redisPersistedServer",
                             SlidingExpiration = TimeSpan.FromHours(1)
                         });
 
