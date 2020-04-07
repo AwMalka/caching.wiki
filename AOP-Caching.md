@@ -1,3 +1,9 @@
+NuGet Package Name | Target
+-|-
+[PubComp.Caching.AopCaching](https://www.nuget.org/packages/PubComp.Caching.AopCaching) | .NET Standard (v2.0)
+[PubComp.Caching.Core](https://www.nuget.org/packages/PubComp.Caching.Core) | .NET Standard (v2.0)
+PostSharp (>= 6.0.28) | .NET Standard (v2.0)
+
 Using AOP (Aspect Oriented Programming), you can easily wrap a method with a lazy-loading cache:
 
 ~~~csharp
