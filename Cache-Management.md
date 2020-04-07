@@ -1,6 +1,12 @@
 `PubComp.Caching.Core.CacheManager` is the main manager class to handle all the named caches, connectionStrings and notifiers.
 It's a singleton instance wrapped around CacheManagerInternals.
 
+## PubComp.Caching NuGet Packages
+Package Name | Target
+-|-
+[PubComp.Caching.Core] | .NET Standard (v2.0)
+[PubComp.Caching.Core]: https://www.nuget.org/packages/PubComp.Caching.Core
+
 ## Cache Configuration API
 
 ### Cache Registration
