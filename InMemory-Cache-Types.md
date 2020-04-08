@@ -2,9 +2,9 @@
 
 Cache Type | Cache Policy | Interfaces | Description
 -|-|-|-
-InMemoryCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | Mutable local in-memory cache
-InMemorySerializedCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | Immutable local in-memory cache
-InMemoryScopedCache | [InMemoryPolicy](#InMemoryPolicy) | [IScopedCache](Scoped-Cache#IScopedCache) | Mutable scoped local in-memory cache
+InMemoryCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | **Mutable** local in-proc memory cache
+InMemorySerializedCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | **Immutable** local in-proc memory cache
+InMemoryScopedCache | [InMemoryPolicy](#InMemoryPolicy) | [IScopedCache](Scoped-Cache#IScopedCache) | **Mutable** scoped local in-proc memory cache
 > `IScopedCache` : `ICache`
 
 ***
@@ -12,6 +12,44 @@ InMemoryScopedCache | [InMemoryPolicy](#InMemoryPolicy) | [IScopedCache](Scoped-
 NuGet Package Name | Target
 -|-
 [PubComp.Caching.SystemRuntime](https://www.nuget.org/packages/PubComp.Caching.SystemRuntime) | .NET Standard (v2.0)
+
+## Configuration
+
+Can be created programmatically:
+~~~csharp
+ICache localCache = new InMemoryCache(
+    name: "localCache", 
+    policy: new InMemoryPolicy {
+        SyncProvider ="redisNotifier",
+        ExpirationFromAdd = TimeSpan.FromMinutes(20),
+        OnSyncProviderFailure = new InMemoryFallbackPolicy {
+            ExpirationFromAdd = TimeSpan.FromSeconds(1)
+        }});
+~~~
+
+or via config file
+~~~xml
+<configSections>
+    <sectionGroup name="PubComp">
+        <section name="CacheConfig" type="PubComp.Caching.Core.CacheConfigurationHandler, PubComp.Caching.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" allowLocation="true" allowDefinition="Everywhere" />
+    </sectionGroup>
+</configSections>
+
+<PubComp>
+    <CacheConfig>
+        <add name="localCache" 
+         assembly="PubComp.Caching.SystemRuntime" 
+             type="PubComp.Caching.SystemRuntime.InMemoryCache"
+           policy="{'ExpirationFromAdd':'01:00:00'}" />
+
+        <add name="localCacheLRU" 
+         assembly="PubComp.Caching.SystemRuntime" 
+             type="PubComp.Caching.SystemRuntime.InMemoryCache"
+           policy="{'SlidingExpiration':'00:15:00'}" />
+        <!-- policy="{&quot;ExpirationFromAdd&quot;:&quot;'01:00:00&quot;}" would work too -->
+    </CacheConfig>
+</PubComp>
+~~~
 
 ## InMemoryPolicy
 
