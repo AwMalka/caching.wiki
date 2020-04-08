@@ -1,5 +1,6 @@
 ## Cache Naming
 - Use a convention like: `$"{domain}:{service}:{model}:v{version}"`.
+- If needed, use cache group over cache type: "`myLocalCache`" vs "`myInMemoryCache`"
 - Avoid naming multiple caches with the same name unless when used to differentiate expiration policies or partitioning.
 
 ## QA and Testing
