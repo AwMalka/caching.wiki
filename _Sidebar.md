@@ -10,7 +10,7 @@
 ## Cache Types
  
 - Local
-  - [InMemory](In-Memory-Cache-Types)
+  - [InMemory](InMemory-Cache-Types)
 - Distributed
   - [Redis](Redis-Cache-Types)	
   - [MongoDB](MongoDbC-Cache-Types)	
