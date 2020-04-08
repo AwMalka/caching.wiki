@@ -87,6 +87,32 @@ cache.ClearAll();
 await cache.ClearAllAsync();
 ~~~
 
+If you have multiple caches, clearing one will *NOT* **necessarily** affect the other e.g.
+~~~csharp
+ICache cache1 = new InMemoryCache("myLocalCache", new InMemoryPolicy());
+ICache cache2 = new InMemoryCache("myLocalCache", new InMemoryPolicy());
+
+// Only cache1 is cleared
+cache1.ClearAll(); 
+
+ICache shortTtlCache = new RedisCache("mySharedCache", new RedisCachePolicy
+                    {
+                        ConnectionName = "MyRedisServerConnectionString",
+                        SlidingExpiration = TimeSpan.FromMinutes(1)
+                    });
+ICache longTtlCache = new RedisCache("mySharedCache", new RedisCachePolicy
+                    {
+                        ConnectionName = "MyRedisServerConnectionString",
+                        SlidingExpiration = TimeSpan.FromHours(1)
+                    });
+
+
+// shortTtlCache & longTtlCache are cleared (same name AND redis server) 
+shortTtlCache.ClearALL(); 
+
+~~~
+
+
 ## CacheExtensions - ICache Extensions
 ### IsUseable
 ~~~csharp
