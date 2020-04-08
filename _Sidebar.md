@@ -5,6 +5,7 @@
 - [Cache Management](Cache-Management)
 - [Cache Usage](Cache-Usage)
 - [AOP Caching](AOP-Caching)
+- [Guidelines](Guidelines)
 
 ## Cache Types
  
