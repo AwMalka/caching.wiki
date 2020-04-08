@@ -58,16 +58,19 @@ Name | Type | Description
 `AbsoluteExpiration` | `DateTimeOffset?` | Indicates whether a cache entry should be evicted at a specified time.
 `ExpirationFromAdd` | `TimeSpan?` | Indicates whether a cache entry should be evicted within a given span of time since its addition.
 `SlidingExpiration` | `TimeSpan?` | A span of time within which a cache entry must be accessed before the cache entry is evicted from the cache.
-> Only **ONE** of the above options can be defined
+> Only **ONE** of the above options can be defined per cache.
 
 ### Concurrency
 For a given key, a locking mechanism is used to prevent, on cache misses, concurrent calls to the same getter.
+
 Name | Type | Description
 -|-|-
-`DoNotLock` | `bool` | Whether or not to lock on cache misses before calling underlying getter. <br>`Default` value is `false`, which indicates lock will be used.
+`DoNotLock` | `bool` | Indicates whether or not to lock on cache misses before calling underlying getter. <br>`Default` value is `false`, which indicates lock will be used.
 `NumberOfLocks` | `ushort?` | Indicates how many different locks to use for enabling concurrent calls, for different keys in this specific cache. <br> * *Relevant only if* `DoNotLock` *was not set to* `true`. <br>`Default` value is `50`
-`LockTimeoutMilliseconds` | `int?` | If set, used as a timeout for concurrency lock. <br>If not set, no timeout will be used.<br>* `PubComp.Caching.Core.Exceptions.CacheLockException` will be throw in case of timeout. <br> `Default` value is `null`/undefined.
-`DoThrowExceptionOnTimeout` | `bool?` | Enables using `LockTimeoutMilliseconds` without exceptions. <br> `Default` value is `true`.
+`LockTimeoutMilliseconds` | `int?` | Optional timeout for concurrency lock. <br>`Default` value is `null`/undefined.
+`DoThrowExceptionOnTimeout` | `bool?` | Enables using `LockTimeoutMilliseconds` without exceptions.<br>`Default` value is `true`.
+
+> If defined, `PubComp.Caching.Core.Exceptions.CacheLockException` will be thrown in case of timeout.
 
 ### Distributed
 Name | Type | Description
