@@ -4,38 +4,50 @@
 - Avoid naming multiple caches with the same name unless when used to differentiate expiration policies or partitioning.
 
 ## Muteable vs Immutable cache
+
+### Mutable cache (i.e. InMemoryCache)
 ~~~csharp
+// Arrange
 short originalAgeValue = 17;
 short newAgeValue = 18;
 
-// Mutable cache (i.e. InMemoryCache)
 ICache cache = CacheManager.GetCache("myInMemoryCache");
-
 var customer = new Customer(age: originalAgeValue);
 cache.Set("Customer:1234", customer);
 
-customer.Age = newAgeValue;
+// Act
+cache.TryGet("Customer:1234", out Customer cachedCustomer1);
+cachedCustomer1.Age = newAgeValue;
 
-cache.TryGet("Customer:1234", out Customer cachedCustomer);
-Assert.AreEqual(
-    expected: newAgeValue, 
-    actual: cachedCustomer.Age,
-    message: "cachedCustomer should reflect customer state - mutable");
+cache.TryGet("Customer:1234", out Customer cachedCustomer2);
 
-// Immutable cache (i.e. InMemorySerializedCache)
+// Assert
+Assert.AreEqual(expected: newAgeValue, actual: customer.Age);
+Assert.AreEqual(expected: newAgeValue, actual: cachedCustomer1.Age);
+Assert.AreEqual(expected: newAgeValue, actual: cachedCustomer2.Age);
+~~~
+
+### Immutable cache (i.e. InMemorySerializedCache)
+
+~~~csharp
+// Arrange
+short originalAgeValue = 17;
+short newAgeValue = 18;
+
 ICache cache = CacheManager.GetCache("myInMemorySerializedCache");
-
 var customer = new Customer(age: originalAgeValue);
 cache.Set("Customer:1234", customer);
 
-customer.Age = newAgeValue;
+// Act
+cache.TryGet("Customer:1234", out Customer cachedCustomer1);
+cachedCustomer1.Age = newAgeValue;
 
-cache.TryGet("Customer:1234", out Customer cachedCustomer);
-Assert.AreEqual(
-    expected: originalAgeValue, 
-    actual: cachedCustomer.Age,
-    message: "cachedCustomer should reflect customer snapshot - immutable");
+cache.TryGet("Customer:1234", out Customer cachedCustomer2);
 
+// Assert
+Assert.AreEqual(expected: originalAgeValue, actual: customer.Age);
+Assert.AreEqual(expected: newAgeValue, actual: cachedCustomer1.Age);
+Assert.AreEqual(expected: originalAgeValue, actual: cachedCustomer2.Age);
 ~~~
 
 ## QA and Testing
