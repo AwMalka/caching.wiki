@@ -2,10 +2,9 @@
 
 Cache Type | Cache Policy | Interfaces | Description
 -|-|-|-
-InMemoryCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | **Mutable** local in-proc memory cache
-InMemorySerializedCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | **Immutable** local in-proc memory cache
-InMemoryScopedCache | [InMemoryPolicy](#InMemoryPolicy) | [IScopedCache](Scoped-Cache#IScopedCache) | **Mutable** scoped local in-proc memory cache
-> `IScopedCache` : `ICache`
+InMemoryCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | [Mutable](Guidelines#muteable-vs-immutable-cache) local in-proc memory cache
+InMemorySerializedCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | [Immutable](Guidelines#muteable-vs-immutable-cache) local in-proc memory cache
+InMemoryScopedCache | [InMemoryPolicy](#InMemoryPolicy) | [IScopedCache](Scoped-Cache#IScopedCache) | [Mutable](Guidelines#muteable-vs-immutable-cache) scoped local in-proc memory cache
 
 ***
 
