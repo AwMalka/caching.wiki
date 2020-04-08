@@ -10,13 +10,13 @@
 ## Cache Types
  
 - Local
-  - [InMemory](PubComp.Caching.SystemRuntime-Cache-Types)
+  - [InMemory](In-Memory-Cache-Types)
 - Distributed
-  - [Redis](PubComp.Caching.RedisCaching-Cache-Types)	
-  - [MongoDB](PubComp.Caching.MongoDbCaching-Cache-Types)	
+  - [Redis](Redis-Cache-Types)	
+  - [MongoDB](MongoDbC-Cache-Types)	
 - Hybrid
-  - [Layered](PubComp.Caching.Core-Cache-Types#Layered)
-- [NoCache](PubComp.Caching.Core-Cache-Types#NoCache)
+  - [Layered](Layered-Cache-Types)
+- [NoCache](NoCache-Cache-Type)
 
 ## Web Extensions
 - [Cache Controller](Cache-Controller)
