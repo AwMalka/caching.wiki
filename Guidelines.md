@@ -10,9 +10,9 @@
 // Arrange
 short originalAgeValue = 17;
 short newAgeValue = 18;
+var customer = new Customer(age: originalAgeValue);
 
 ICache cache = CacheManager.GetCache("myInMemoryCache");
-var customer = new Customer(age: originalAgeValue);
 cache.Set("Customer:1234", customer);
 
 // Act
@@ -33,9 +33,9 @@ Assert.AreEqual(expected: newAgeValue, actual: cachedCustomer2.Age);
 // Arrange
 short originalAgeValue = 17;
 short newAgeValue = 18;
+var customer = new Customer(age: originalAgeValue);
 
 ICache cache = CacheManager.GetCache("myInMemorySerializedCache");
-var customer = new Customer(age: originalAgeValue);
 cache.Set("Customer:1234", customer);
 
 // Act
