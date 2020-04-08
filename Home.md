@@ -5,7 +5,7 @@ This project enables simple plug and play caching with various implementations a
 ### .NET Standard (v2.0)
 Package Name | Main Features
 -|-
-[PubComp.Caching.Core] | Shared Interfaces, CacheManager, LayeredCache, LayeredScoped, ...
+[PubComp.Caching.Core] | Shared Interfaces, CacheManager, Hybrid Cache Types, ...
 [PubComp.Caching.AopCaching] | AOP Wrappers
 [PubComp.Caching.SystemRuntime] | InMemory Cache Types
 [PubComp.Caching.RedisCaching] | Redis Cache Types, RedisNotifier
