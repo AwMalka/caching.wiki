@@ -14,14 +14,14 @@ Package Name | Main Features
 ### ASP.NET (v4.6.1)
 Package Name | Main Features
 -|-
-[PubComp.Caching.WebApiExtended] | CacheController, ...
-[PubComp.Caching.WebApiExtended.Swashbuckle] | Swagger Support
+[PubComp.Caching.WebApiExtended] | CacheController
+[PubComp.Caching.WebApiExtended.Swashbuckle] | CacheDirectives Swagger Support
 
 ### .NETCore (v2.1)
 Package Name | Main Features
 -|-
-[PubComp.Caching.WebApiExtended.NETCore] | CacheController, ...
-[PubComp.Caching.WebApiExtended.NETCore.Swashbuckle] | Swagger Support
+[PubComp.Caching.WebApiExtended.NETCore] | CacheController
+[PubComp.Caching.WebApiExtended.NETCore.Swashbuckle] | CacheDirectives Swagger Support
 
 [PubComp.Caching.Core]: https://www.nuget.org/packages/PubComp.Caching.Core
 [PubComp.Caching.AopCaching]: https://www.nuget.org/packages/PubComp.Caching.AopCaching
