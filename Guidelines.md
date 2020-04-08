@@ -3,6 +3,12 @@
 - If needed, use cache group over cache type: "`myLocalCache`" vs "`myInMemoryCache`"
 - Avoid naming multiple caches with the same name unless when used to differentiate expiration policies or partitioning.
 
+## Cache Types
+- When in need for shared cache (i.e. RedisCache), consider using [LayeredCache](Layered-Cache-Types) to benefit local cache [getter locking](InMemory-Cache-Types#Concurrency).
+
+## QA and Testing
+- Use ICacheV2.GetDetails() or CacheContoller.GetRegisteredCacheNames(includeConfig: true) to verify configurations (i.e. `TimeSpan.Parse("24:00:00")` is parsed as 24 days instead of 24 hours)
+
 ## Muteable vs Immutable cache
 
 ### Mutable cache (i.e. InMemoryCache)
@@ -49,6 +55,3 @@ Assert.AreEqual(expected: originalAgeValue, actual: customer.Age);
 Assert.AreEqual(expected: newAgeValue, actual: cachedCustomer1.Age);
 Assert.AreEqual(expected: originalAgeValue, actual: cachedCustomer2.Age);
 ~~~
-
-## QA and Testing
-- Use ICacheV2.GetDetails() or CacheContoller.GetRegisteredCacheNames(includeConfig: true) to verify configurations (i.e. `TimeSpan.Parse("24:00:00")` is parsed as 24 days instead of 24 hours)
