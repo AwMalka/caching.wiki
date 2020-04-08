@@ -1,4 +1,4 @@
-`InMemoryCache` is an fast in-proc cache based on `System.Runtime.Caching.ObjectCache`.
+`InMemoryCache` is a fast in-proc cache based on `System.Runtime.Caching.ObjectCache`.
 
 Cache Type | Cache Policy | Interfaces | Description
 -|-|-|-
