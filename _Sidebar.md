@@ -20,7 +20,6 @@
 
 ## Web Extensions
 - [Cache Controller](Cache-Controller)
-- [Swagger Support](Swagger-Support)
 
 ## Distributed Cache
 - [Sync Provider](Sync-Provider)	
@@ -28,3 +27,4 @@
 - Cache Directives
   - Getting Started
   - [IScopedCache](Scoped-Cache)
+  - [Swagger Support](Swagger-Support)
