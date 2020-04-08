@@ -2,10 +2,10 @@
 
 Cache Type | Cache Policy | Interfaces | Description
 -|-|-|-
-InMemoryCache | InMemoryPolicy | ICacheV2 | Mutable local in-memory cache
-InMemorySerializedCache | InMemoryPolicy | ICacheV2 | Immutable local in-memory cache
-InMemoryScopedCache | InMemoryPolicy | **IScopedCache** | Mutable scoped local in-memory cache
-> `IScopedCache : ICacheV2 : ICache`
+InMemoryCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | Mutable local in-memory cache
+InMemorySerializedCache | [InMemoryPolicy](#InMemoryPolicy) | [ICache](Cache-Usage#ICache) | Immutable local in-memory cache
+InMemoryScopedCache | [InMemoryPolicy](#InMemoryPolicy) | [IScopedCache](Scoped-Cache#IScopedCache) | Mutable scoped local in-memory cache
+> `IScopedCache` : `ICache`
 
 ***
 
