@@ -1,4 +1,4 @@
-`RedisCache` is a shared cache implementation of based on `StackExchange.Redis`.
+`RedisCache` is a shared cache implementation using Redis, based on `StackExchange.Redis`.
 
 Cache Type | Cache Policy | Interfaces | Description
 -|-|-|-
