@@ -42,6 +42,8 @@ or via config file
 </PubComp>
 ~~~
 
+> See [Redis Cache Configuration](Redis-ConnectionString#RedisCacheConfiguration) under [Redis ConnectionString](Redis-ConnectionString) page for an example of configuration with `ConnectionName`.
+
 ## RedisCachePolicy
 
 ### Expiration
