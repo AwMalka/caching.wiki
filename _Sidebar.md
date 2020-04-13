@@ -16,7 +16,7 @@
   - MongoDB
 - Hybrid
   - [Layered](Layered-Cache-Types)
-- [NoCache](NoCache-Cache-Type)
+- NoCache
 
 ### ConnectionStrings
 
