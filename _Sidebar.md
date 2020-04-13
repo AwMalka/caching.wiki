@@ -18,6 +18,11 @@
   - [Layered](Layered-Cache-Types)
 - [NoCache](NoCache-Cache-Type)
 
+## ConnectionStrings
+
+- [Redis](Redis-ConnectionString)
+- [MongoDB](MongoDB-ConnectionString)
+
 ## Web Extensions
 - [Cache Controller](Cache-Controller)
 
