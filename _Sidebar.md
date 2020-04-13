@@ -21,7 +21,7 @@
 ### ConnectionStrings
 
 - [Redis](Redis-ConnectionString)
-- [MongoDB](MongoDB-ConnectionString)
+- MongoDB
 
 ### Web Extensions
 - [Cache Controller](Cache-Controller)
