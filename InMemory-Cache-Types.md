@@ -12,7 +12,7 @@ NuGet Package Name | Target
 -|-
 [PubComp.Caching.SystemRuntime](https://www.nuget.org/packages/PubComp.Caching.SystemRuntime) | .NET Standard (v2.0)
 
-## Configuration
+## Cache Configuration
 
 Can be created programmatically:
 ~~~csharp
