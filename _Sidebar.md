@@ -1,13 +1,13 @@
 [Home](Home)
 
-## Overview
+### Overview
 - ***[Getting Started](Getting-Started)***
 - [Cache Management](Cache-Management)
 - [Cache Usage](Cache-Usage)
 - [AOP Caching](AOP-Caching)
 - [Guidelines](Guidelines)
 
-## Cache Types
+### Cache Types
  
 - Local
   - [InMemory](InMemory-Cache-Types)
@@ -18,15 +18,15 @@
   - [Layered](Layered-Cache-Types)
 - [NoCache](NoCache-Cache-Type)
 
-## ConnectionStrings
+### ConnectionStrings
 
 - [Redis](Redis-ConnectionString)
 - [MongoDB](MongoDB-ConnectionString)
 
-## Web Extensions
+### Web Extensions
 - [Cache Controller](Cache-Controller)
 
-## Distributed Cache
+### Distributed Cache
 - [Sync Provider](Sync-Provider)	
 - [General Invalidation Channel](General-Invalidation-Channel)	
 - Cache Directives
