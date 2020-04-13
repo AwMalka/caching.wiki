@@ -54,11 +54,11 @@ Name | Type | Description
 `SlidingExpiration` | `TimeSpan?` | A span of time within which a cache entry must be accessed before the cache entry is evicted from the cache.
 > Only **ONE** of the above options can be defined per cache.
 
-### Redis
+### Redis Converter
 
 Name | Type | Description
 -|-|-
-`Converter` | `string` | Redis converter. Currently supports "`json`", "`bson`", "`deflate`" or "`gzip`".<br>`Default` value is "`json`".
+`Converter` | `string` | Redis converter: "`json`", "`bson`", "`deflate`" or "`gzip`".<br>`Default` value is "`json`".
 
 
 ### ConnectionName
