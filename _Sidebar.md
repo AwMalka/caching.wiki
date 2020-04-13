@@ -7,7 +7,7 @@
 - [AOP Caching](AOP-Caching)
 - [Guidelines](Guidelines)
 
-### Cache Types
+### [Cache Types](Cache-Types)
  
 - Local
   - [InMemory](InMemory-Cache-Types)
