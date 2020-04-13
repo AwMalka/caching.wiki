@@ -4,7 +4,7 @@
 - Avoid naming multiple caches with the same name unless when used to differentiate expiration policies or partitioning.
 
 ## Cache Types
-- When in need for shared cache (i.e. [RedisCache](Redis-Cache-Types)), consider using [LayeredCache](Layered-Cache-Types) to benefit local cache [getter locking](InMemory-Cache-Types#Concurrency).
+- When in need for shared cache (i.e. [RedisCache](Redis-Cache-Types)), consider using [LayeredCache](Layered-Cache-Types) to benefit local cache [getter locking](InMemory-Cache-Types#Concurrency) and performance boost.
 
 ## QA and Testing
 - Use ICacheV2.GetDetails() or CacheContoller.GetRegisteredCacheNames(includeConfig: true) to verify configurations (i.e. `TimeSpan.Parse("24:00:00")` is parsed as 24 days instead of 24 hours)
