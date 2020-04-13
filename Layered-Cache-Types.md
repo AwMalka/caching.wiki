@@ -1,4 +1,4 @@
-`LayeredCache` is an hybrid cache ment for combining the strengths of both local and shared caches.
+`LayeredCache` is a hybrid cache meant for combining the strengths of both local and shared caches.
 
 Cache Type | Cache Policy | Interfaces
 -|-|-
@@ -35,7 +35,7 @@ ICache layeredCache = new LayeredCache(
     level1: level1Cache,
     level2: level2Cache);
 
-// or via registed name
+// or via registered name
 CacheManager.SetCache("localFastestCache", level1Cache);
 CacheManager.SetCache("sharedFastLRUCache", level2Cache);
 
