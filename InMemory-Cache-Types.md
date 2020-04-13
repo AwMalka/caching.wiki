@@ -76,7 +76,7 @@ Name | Type | Description
 Name | Type | Description
 -|-|-
 [SyncProvider](SyncProvider) | `string` | Notifications provider name. <br>`Default` value is `null`/undefined.
-OnSyncProviderFailure | `ImMemoryFallbackPolicy` | If set, override expiration policy in case where the sync provider is down <br>`Default` value is `null`/undefined.
+[OnSyncProviderFailure](SyncProvider#OnSyncProviderFailure) | [`ImMemoryFallbackPolicy`](#Expiration) | If set, override expiration policy in case where the sync provider is down <br>`Default` value is `null`/undefined.
 
 > `InMemoryExpirationPolicy` contains the same options as listed under [Expiration](#Expiration) category above. 
 <br>(i.e. `AbsoluteExpiration` / `ExpirationFromAdd` / `SlidingExpiration`)
