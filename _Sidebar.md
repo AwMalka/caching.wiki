@@ -13,7 +13,7 @@
   - [InMemory](InMemory-Cache-Types)
 - Distributed
   - [Redis](Redis-Cache-Types)	
-  - [MongoDB](MongoDbC-Cache-Types)	
+  - MongoDB
 - Hybrid
   - [Layered](Layered-Cache-Types)
 - [NoCache](NoCache-Cache-Type)
