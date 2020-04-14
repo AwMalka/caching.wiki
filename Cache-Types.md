@@ -1,0 +1,1 @@
+![](CacheTypes.jpg)
