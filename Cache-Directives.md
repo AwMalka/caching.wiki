@@ -1,7 +1,7 @@
 Cache for microservices architectures:
 > Different business flow = different acceptance criteria
 
-![](MicroServices.jpg?nc)
+![](microservices.jpg)
 
 By using [`IScopedCache`](Scoped-Cache) caches which adds `ValueTimestamp` to cache entries, you can support different invalidation policies per business flow via `CacheDirectvies`.
 
