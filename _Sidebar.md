@@ -18,11 +18,6 @@
   - [Layered](Layered-Cache-Types)
 - NoCache
 
-### ConnectionStrings
-
-- [Redis](Redis-ConnectionString)
-- MongoDB
-
 ### Web Extensions
 - [Cache Controller](Cache-Controller)
 
