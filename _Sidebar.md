@@ -26,4 +26,3 @@
 - General Invalidation Channel
 - [Cache Directives](Cache-Directives)
   - [IScopedCache](Scoped-Cache)
-  - [Swagger Support](Swagger-Support)
