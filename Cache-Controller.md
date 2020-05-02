@@ -1,10 +1,8 @@
-`CacheController` expose `CacheManager` as `WebApi` endpoints
-
-
+`CacheController` expose `CacheManager` as `WebApi` endpoints.
 
 Route|Description
 -|-
-[`/api/cache/v1`](apicachev1)|Gets names and configuration of all registered cache instances
+[`/api/cache/v1`](#apicachev1)|Gets names and configuration of all registered cache instances
 `/api/cache/v1/{cacheName}`|Gets keys of all registered cache items a specific in a named cache instance
 `/api/cache/v1/clear/{cacheName}`|Clears all data from a named cache instance
 `/api/cache/v1/clear/{cacheName}/{itemKey}`|Clears a specific cache item in a named cache instance by key
@@ -32,10 +30,13 @@ public class Startup
     }
 }
 ~~~
+
 ## /api/cache/v1
-Name | Type | Description
--|-|-
-`includeConfig` | `bool?` | Indicates whether to include extra metadata
+Gets names and configuration of all registered cache instances.
+
+Parameter | Parameter Type | Data Type | Description
+-|-|-|-
+`includeConfig` | `query` | `bool?` | Indicates whether to include extra metadata
 
 ### GET `/api/cache/v1`
 ~~~json
