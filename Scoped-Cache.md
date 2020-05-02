@@ -25,7 +25,7 @@ CacheManager.SetCache("MyModel", myModelScopedCache);
 ~~~
 
 
-> IScopedCache cache support all `ICache` features including AOP `Cache` and `CacheList`
+> `IScopedCache` cache support all `ICache` features including AOP `Cache` and `CacheList`
 ~~~csharp
 ICache       scopedCache1 = CacheManager.GetCache("MyModel");
 IScopedCache scopedCache2 = CacheManager.GetScopedCache("MyModel");
