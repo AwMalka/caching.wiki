@@ -3,9 +3,7 @@ Cache for microservices architectures:
 
 ![](MicroServices.jpg?nc)
 
-
 By using [`IScopedCache`](Scoped-Cache) caches which adds `ValueTimestamp` to cache entries, you can support different invalidation policies per business flow via `CacheDirectvies`.
-
 
 This allows you to create single entry point which serves unlimited business flows each with it's own different minimum acceptance criterias.
 
@@ -61,7 +59,6 @@ curl -X GET
     --header 'Accept: application/json' 
     --header 'X-CacheDirectives: {"Method":"None" }' 
     'http://customerservice/api/example/v2/123'
-
 
 # GetOrSet - Event based business flow, CacheTimestamp > EventTimestamp
 curl -X GET 
