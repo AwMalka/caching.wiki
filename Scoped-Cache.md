@@ -41,10 +41,10 @@ Each operation outcome is verified against `CacheDirectives.CurrentScope`
 using (CacheDirectives.SetScope(CacheMethod.GetOrSet,
          minimumValueTimestamp: DateTimeOffset.UtcNow.AddMilliseconds(-20)))
 {
-    // First time so value will be fetched from dbContext
+    // First time so value will be fetched from dbContext and stored in cache
     value = Repository.Get("xyz");
     
-    // value will be fetched from cache
+    // already in cache so value will be fetched from cache
     value = Repository.Get("xyz");
 
     // value will be fetched from dbContext as DateTime.Now - valueTimestamp > 20ms
@@ -62,7 +62,7 @@ Class Repository
 }
 ~~~
 
-> CurrentScope is using `AsyncLocal<ImmutableStack<DisposableScopedContext>>` so it is thread safe and support nested scopes
+> `CurrentScope` is using `AsyncLocal<ImmutableStack<DisposableScopedContext>>` so it is thread safe and support nested scopes
 
 > more examples under: `Core.UnitTests.ScopedCacheInterfaceTests.cs`
 
@@ -95,7 +95,7 @@ CacheDirectives.CurrentScope.Method|CacheMethodOutcome|Remarks
 `None`, `Get` | `CacheMethodTaken.`**`None`** | will skip cache operation
 
 
-### TryGet / TryGetAsync
+### TryGetScoped / TryGetScopedAsync
 ~~~csharp
 IScopedCache scopedCache = CacheManager.GetScopedCache("MyModel");
 
@@ -113,26 +113,22 @@ CacheDirectives.CurrentScope.Method|CacheMethodOutcome|Remarks
 `Get`, `GetOrSet` | `CacheMethodTaken.`**`Get`** / `CacheMethodTaken.`**`GetMiss`** | will try to retrieve cache entry
 `None`, `Set` | `CacheMethodTaken.`**`None`** | will skip cache operation
 
-### Get / GetAsync (GetOrAdd)
+### GetScoped / GetScopedAsync (GetOrAdd)
 ~~~csharp
 ICache cache = CacheManager.GetCache("MyModel");
 
 MyModel cachedValue;
+var valueTimestamp = DateTimeOffset.UtcNow;
 
 // Func<TValue> getter will be invoked only on cache miss
-cachedValue = cache.Get<MyModel>(key: "Customer:1234", getter: () => Customer.Get(1234));
+cachedValue = cache.GetScoped<MyModel>(
+    key: "Customer:1234", 
+    getter: () => new ScopedValue<MyModel>(Customer.Get(1234), valueTimestamp);
 
 // async: Func<Task<TValue>> getter will be invoked only on cache miss
-cachedValue = await cache.GetAsync<MyModel>(key: "Customer:1234",
-                                         getter: async () => await Customer.Get(1234));
-
-// Behind the scene:
-if (!cache.TryGet<MyModel>("Customer:1234", out cachedValue))
-{
-    MyModel value = Customer.Get(1234);
-    cache.Set("Customer:1234", value);
-    cachedValue = value;
-}
+cachedValue = await cache.GetScopedAsync<MyModel>(
+    key: "Customer:1234",
+    getter: async () => new ScopedValue<MyModel>(await Customer.Get(1234), valueTimestamp));
 ~~~
 
-> Depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.GetOrSet)`:
+> Depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.GetOrSet)`
