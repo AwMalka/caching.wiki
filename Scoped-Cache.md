@@ -16,7 +16,19 @@ IScopedCache extend that with `ValueTimestamp`
     "ValueTimestamp": "2020-05-02T04:58:17.554211+00:00" // DateTimeOffset
 }
 ~~~
-Which indicate cache entry **value** age
+> ValueTimestamp should represent value timestamp, not cache entry
+
+so GetScoped/TryGetScoped will return `ScopedValue<TValue>` opposed to Get/TryGet which returns `TValue`
+~~~csharp
+namespace PubComp.Caching.Core
+{
+    public class ScopedValue<TValue>
+    {
+        public TValue Value { get; set; }
+        public DateTimeOffset ValueTimestamp { get; set; }
+    }
+}
+~~~
 
 ## `IScopedCache`
 ~~~csharp
@@ -87,7 +99,7 @@ CacheMethodTaken cacheMethodTaken = await cache.SetScopedAsync<MyModel>(
     valueTimestamp: valueTimestamp);
 ~~~
 
-> Depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.Set)`:
+> Action taken depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.Set)`:
 
 CacheDirectives.CurrentScope.Method|CacheMethodOutcome|Remarks
 -|-|-
@@ -100,13 +112,13 @@ CacheDirectives.CurrentScope.Method|CacheMethodOutcome|Remarks
 IScopedCache scopedCache = CacheManager.GetScopedCache("MyModel");
 
 // Get cache entry if exists
-CacheMethodTaken cacheMethodTaken = scopedCache.TryGetScoped<MyModel>(key: "Customer:1234", out MyModel cachedValue);
+CacheMethodTaken cacheMethodTaken = scopedCache.TryGetScoped<MyModel>(key: "Customer:1234", out ScopedValue<MyModel> cachedValue);
 
 // async
 TryGetScopedResult<MyModel> result = await cache.TryGetAsync<MyModel>(key: "Customer:1234");
 ~~~
 
-> Depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.Get)`:
+> Action taken depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.Get)`:
 
 CacheDirectives.CurrentScope.Method|CacheMethodOutcome|Remarks
 -|-|-
@@ -131,4 +143,4 @@ cachedValue = await cache.GetScopedAsync<MyModel>(
     getter: async () => new ScopedValue<MyModel>(await Customer.Get(1234), valueTimestamp));
 ~~~
 
-> Depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.GetOrSet)`
+> Actions taken depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.GetOrSet)`
