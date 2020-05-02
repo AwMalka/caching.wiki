@@ -108,7 +108,7 @@ namespace PubComp.Caching.Core
 CacheMethodTaken | Description
 -|-
 `None`|Cache was bypassed / disabled / unusable
-`Set`|Invoked `set` in cache
+`Set`|Invoked `set` on cache
 `Get`|Value has been retrieved from cache
 `GetMiss`|Cache miss
 
