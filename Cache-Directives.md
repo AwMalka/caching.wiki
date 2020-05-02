@@ -89,3 +89,26 @@ CacheMethod | Description
 `Set`|Allowed to set in cache
 `Get`|Allowed to retrieve from cache
 `IgnoreMinimumValueTimestamp`|Wheter or not to ignore ValueTimestamp validation<br>`Default` value is `false`
+
+## CacheMethodTaken
+~~~csharp
+namespace PubComp.Caching.Core
+{
+    [Flags]
+    public enum CacheMethodTaken
+    {
+        None = 0b_0000_0000,// 0
+        Set = 0b_0000_0001, // 1
+        Get = 0b_0000_0010, // 2
+        GetMiss = 0b_0000_0100 // 4
+    }
+}
+~~~
+
+CacheMethodTaken | Description
+-|-
+`None`|Cache was bypassed / disabled / unusable
+`Set`|Invoked `set` in cache
+`Get`|Value has been retrieved from cache
+`GetMiss`|Cache miss
+
