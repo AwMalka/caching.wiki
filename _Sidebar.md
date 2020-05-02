@@ -29,7 +29,6 @@
 ### Distributed Cache
 - [Sync Provider](Sync-Provider)	
 - General Invalidation Channel
-- Cache Directives
-  - [Getting Started](Cache-Directives)
+- [Cache Directives](Cache-Directives)
   - [IScopedCache](Scoped-Cache)
   - [Swagger Support](Swagger-Support)
