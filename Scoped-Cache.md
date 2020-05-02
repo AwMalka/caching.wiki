@@ -1,19 +1,19 @@
 `IScopedCache` **extendes** [`ICache`](Cache-Usage#icache) by adding [CacheDirectives](Cache-Directives) support.
 
 Where [`ICache`](Cache-Usage#icache) stores 
-~~~json
+~~~js
 {
-    Key: 'key', // string
-    Value: 123 // Object
+    "Key": "key", // string
+    "Value": 123 // Object
 }
 ~~~
 
 IScopedCache extend that with `ValueTimestamp`
-~~~json
+~~~js
 {
-    Key: 'key', // string
-    Value: 123, // Object
-    ValueTimestamp: "2020-05-02T04:58:17.554211+00:00" // DateTimeOffset
+    "Key": "key", // string
+    "Value": 123, // Object
+    "ValueTimestamp": "2020-05-02T04:58:17.554211+00:00" // DateTimeOffset
 }
 ~~~
 Which indicate cache entry **value** age
