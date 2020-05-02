@@ -20,6 +20,7 @@
 
 ### Web Extensions
 - [Cache Controller](Cache-Controller)
+- [Swagger Support](Swagger-Support)
 
 ### Distributed Cache
 - [Sync Provider](Sync-Provider)	
