@@ -4,7 +4,7 @@ Where [`ICache`](Cache-Usage#icache) stores
 ~~~js
 {
     "Key": "key", // string
-    "Value": 123 // Object
+    "Value": 123  // Object
 }
 ~~~
 
@@ -25,9 +25,9 @@ CacheManager.SetCache("MyModel", myModelScopedCache);
 ~~~
 
 
-While any IScopedCache cache can still be accessed using `ICache`
+> IScopedCache cache support all `ICache` features including AOP `Cache` and `CacheList`
 ~~~csharp
-ICache scopedCache1 = CacheManager.GetCache("MyModel");
+ICache       scopedCache1 = CacheManager.GetCache("MyModel");
 IScopedCache scopedCache2 = CacheManager.GetScopedCache("MyModel");
 
 (IScopedCache)scopedCache1 == scopedCache2
