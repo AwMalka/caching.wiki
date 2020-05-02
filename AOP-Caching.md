@@ -14,6 +14,8 @@ private List<Item> MethodToCache()
 }
 ~~~
 
+> both `ICache` and `IScopedCache` cache types are supported
+
 The return value will be cached under a unique key, built from the class' full name (namespace and name), the method name, the parameter types and the parameter value.
 
 so that the following methods will not have the same key:

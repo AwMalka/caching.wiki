@@ -1,47 +1,117 @@
-`IScopedCache` extendes [`ICache`](Cache-Usage#icache)
+`IScopedCache` **extendes** [`ICache`](Cache-Usage#icache) by adding [CacheDirectives](Cache-Directives) support.
 
-NuGet Package Name | Target
--|-
-[PubComp.Caching.Core](https://www.nuget.org/packages/PubComp.Caching.Core) | .NET Standard (v2.0)
+Where [`ICache`](Cache-Usage#icache) stores 
+~~~json
+{
+    Key: 'key', // string
+    Value: 123 // Object
+}
+~~~
+
+IScopedCache extend that with `ValueTimestamp`
+~~~json
+{
+    Key: 'key', // string
+    Value: 123, // Object
+    ValueTimestamp: "2020-05-02T04:58:17.554211+00:00" // DateTimeOffset
+}
+~~~
+Which indicate cache entry **value** age
 
 ## `IScopedCache`
-
 ~~~csharp
-ICache myModelCache = new InMemoryCache(name: "MyApp:MyModel:v1", slidingExpiration: TimeSpan.FromMinutes(2));
-CacheManager.SetCache("MyModel", myModelCache);
+IScopedCache myModelScopedCache = new InMemoryScopedCache(name: "MyApp:MyModel:v1", slidingExpiration: TimeSpan.FromMinutes(2));
+CacheManager.SetCache("MyModel", myModelScopedCache);
 ~~~
 
-### Name
-~~~csharp
-ICache cache = CacheManager.GetCache("MyModel");
 
-// Get cache internal name (i.e. "MyApp:MyModel:v1")
-string cacheName = cache.Name;
+While any IScopedCache cache can still be accessed using `ICache`
+~~~csharp
+ICache scopedCache1 = CacheManager.GetCache("MyModel");
+IScopedCache scopedCache2 = CacheManager.GetScopedCache("MyModel");
+
+(IScopedCache)scopedCache1 == scopedCache2
 ~~~
 
-### Set / SetAsync
-~~~csharp
-ICache cache = CacheManager.GetCache("MyModel");
+## Scopes
+Each operation outcome is verified against `CacheDirectives.CurrentScope`
 
+~~~csharp
+// Get from cache if exists AND value was retrieved from main datasource in the last 20 miliseconds, otherwise, call getter
+using (CacheDirectives.SetScope(CacheMethod.GetOrSet,
+         minimumValueTimestamp: DateTimeOffset.UtcNow.AddMilliseconds(-20)))
+{
+    // First time so value will be fetched from dbContext
+    value = Repository.Get("xyz");
+    
+    // value will be fetched from cache
+    value = Repository.Get("xyz");
+
+    // value will be fetched from dbContext as DateTime.Now - valueTimestamp > 20ms
+    Thread.Sleep(20);
+    value = Repository.Get("xyz");
+}
+
+Class Repository
+{
+    [Cache("MyModelScopedCache")]
+    MyModel Get(string productId)
+    {
+        return dbContext.Get(productId);
+    }
+}
+~~~
+
+> CurrentScope is using `AsyncLocal<ImmutableStack<DisposableScopedContext>>` so it is thread safe and support nested scopes
+
+> more examples under: `Core.UnitTests.ScopedCacheInterfaceTests.cs`
+
+
+### SetScoped / SetScopedAsync
+~~~csharp
+IScopedCache scopedCache = CacheManager.GetScopedCache("MyModel");
+
+var valueTimestamp = DateTimeOffset.NowUtc;
 var valueToCache = new MyModel { Id = 1234 };
 
 // Add or update cache entry
-cache.Set<MyModel>(key: "Customer:1234", value: valueToCache);
+CacheMethodTaken cacheMethodTaken = cache.SetScoped<MyModel>(
+    key: "Customer:1234", 
+    value: valueToCache,
+    valueTimestamp: valueTimestamp);
 
 // async
-await cache.SetAsync<MyModel>(key: "Customer:1234", value: dataToCache);
+CacheMethodTaken cacheMethodTaken = await cache.SetScopedAsync<MyModel>(
+    key: "Customer:1234", 
+    value: valueToCache,
+    valueTimestamp: valueTimestamp);
 ~~~
+
+> Depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.Set)`:
+
+CacheDirectives.CurrentScope.Method|CacheMethodOutcome|Remarks
+-|-|-
+`Set`, `GetOrSet` | `CacheMethodTaken.`**`Set`** | will insert / update cache entry
+`None`, `Get` | `CacheMethodTaken.`**`None`** | will skip cache operation
+
 
 ### TryGet / TryGetAsync
 ~~~csharp
-ICache cache = CacheManager.GetCache("MyModel");
+IScopedCache scopedCache = CacheManager.GetScopedCache("MyModel");
 
 // Get cache entry if exists
-bool wasFound = cache.TryGet<MyModel>(key: "Customer:1234", out MyModel cachedValue);
+CacheMethodTaken cacheMethodTaken = scopedCache.TryGetScoped<MyModel>(key: "Customer:1234", out MyModel cachedValue);
 
-// async: TryGetResult<TValue> { bool WasFound, TValue value }
-TryGetResult<MyModel> result = await cache.TryGetAsync<MyModel>(key: "Customer:1234");
+// async
+TryGetScopedResult<MyModel> result = await cache.TryGetAsync<MyModel>(key: "Customer:1234");
 ~~~
+
+> Depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.Get)`:
+
+CacheDirectives.CurrentScope.Method|CacheMethodOutcome|Remarks
+-|-|-
+`Get`, `GetOrSet` | `CacheMethodTaken.`**`Get`** / `CacheMethodTaken.`**`GetMiss`** | will try to retrieve cache entry
+`None`, `Set` | `CacheMethodTaken.`**`None`** | will skip cache operation
 
 ### Get / GetAsync (GetOrAdd)
 ~~~csharp
@@ -65,78 +135,4 @@ if (!cache.TryGet<MyModel>("Customer:1234", out cachedValue))
 }
 ~~~
 
-### Clear / ClearAsync
-~~~csharp
-ICache cache = CacheManager.GetCache("MyModel");
-
-// Remove specific entry from cache
-cache.Clear(key: "Customer:1234");
-
-// async: Remove specific entry from cache
-await cache.ClearAsync(key: "Customer:1234");
-~~~
-
-### ClearAll / ClearAllAsync
-~~~csharp
-ICache cache = CacheManager.GetCache("MyModel");
-
-// Remove all entries from cache
-cache.ClearAll();
-
-// async: Remove all entries from cache
-await cache.ClearAllAsync();
-~~~
-
-If you have multiple caches, clearing one will *NOT* **necessarily** affect the other e.g.
-~~~csharp
-ICache cache1 = new InMemoryCache("myLocalCache", new InMemoryPolicy());
-ICache cache2 = new InMemoryCache("myLocalCache", new InMemoryPolicy());
-
-// Only cache1 is cleared
-cache1.ClearAll(); 
-
-ICache shortTtlCache = new RedisCache("mySharedCache", new RedisCachePolicy
-                    {
-                        ConnectionName = "MyRedisServerConnectionString",
-                        SlidingExpiration = TimeSpan.FromMinutes(1)
-                    });
-ICache longTtlCache = new RedisCache("mySharedCache", new RedisCachePolicy
-                    {
-                        ConnectionName = "MyRedisServerConnectionString",
-                        SlidingExpiration = TimeSpan.FromHours(1)
-                    });
-
-
-// shortTtlCache & longTtlCache are cleared (same name AND redis server) 
-shortTtlCache.ClearALL(); 
-
-~~~
-
-
-## CacheExtensions - ICache Extensions
-### IsUseable
-~~~csharp
-ICache cache = CacheManager.GetCache("myCache");
-
-// Checks cache provider's state (i.e. redis connection state)
-// Used in AOP to avoid excpetions when provider is down
-bool isUseable = cache.IsUseable();
-~~~
-
-### NotifySyncProvider / NotifySyncProviderAsync
-~~~csharp
-ICache cache = CacheManager.GetCache("myCache");
-
-// publish invalidation request for a specific cache entry
-cache.NotifySyncProvider(key: "Customer:1234", CacheItemActionTypes.Updated);
-await cache.NotifySyncProviderAsync(key: "Customer:1234", CacheItemActionTypes.Updated);
-~~~
-
-### TryNotifySyncProvider / TryNotifySyncProviderAsync
-~~~csharp
-ICache cache = CacheManager.GetCache("myCache");
-
-// try publish invalidation request for a specific cache entry
-bool result = cache.TryNotifySyncProvider(key: "Customer:1234", CacheItemActionTypes.Updated);
-bool result = await cache.TryNotifySyncProviderAsync(key: "Customer:1234", CacheItemActionTypes.Updated);
-~~~
+> Depends on `CacheDirectives.CurrentScope.Method.`**HasFlag**`(CacheMethod.GetOrSet)`:

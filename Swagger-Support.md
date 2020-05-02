@@ -1,4 +1,5 @@
 
+## Cache Manager
 Using [`CacheController`](Cache-Controller) you can expose CacheManager through WebAPI
 
 NuGet Package Name | Target
@@ -10,6 +11,7 @@ NuGet Package Name | Target
 [PubComp.Caching.WebApiExtended]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended
 [PubComp.Caching.WebApiExtended.NETCore]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended.NETCore
 
+## Cache Directives
 To add support for [`CacheDirectives`](Cache-Directives) enabled endpoints in Swagger you'll need:
 ### 1. One of the following NuGets:
 NuGet Package Name | Target
