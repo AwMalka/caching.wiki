@@ -14,6 +14,7 @@ NuGet Package Name | Target
 -|-
 [PubComp.Caching.WebApiExtended] | ASP.NET (v4.6.1)
 [PubComp.Caching.WebApiExtended.NETCore] | .NETCore (v2.1)
+[NLog](https://www.nuget.org/packages/NLog) | .NET Standard (v2.0)
 
 [PubComp.Caching.WebApiExtended]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended
 [PubComp.Caching.WebApiExtended.NETCore]: https://www.nuget.org/packages/PubComp.Caching.WebApiExtended.NETCore
